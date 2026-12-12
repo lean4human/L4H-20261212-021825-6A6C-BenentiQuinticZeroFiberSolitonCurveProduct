@@ -24,6 +24,30 @@
           "value": "该猜想给出二孤子 Benenti 约化的奇异刘维尔纤维的整体拓扑类型，涵盖分离坐标退化的部分。"
         }
       },
+      "review": {
+        "boundary_cases": "The monic quadratic remains a valid divisor at repeated and nonreal roots. The normalized curve includes its node, the turning point and the full unbounded branches.",
+        "correspondence": {
+          "conclusion": "For every such potential there exists a homeomorphism from the zero fiber with its subspace topology to the product of the two full comparison curves.",
+          "correspondence": "The remainder of the potential minus squared momentum has linear and constant coefficients equal to negative twice the two integrals, respectively. The real curve model has the loop, node and the two unbounded branches of Figure Two.",
+          "definitions": "Example Three point Two specifies the Hamiltonian, its commuting integral and the companion variables. Polynomial remainders express both integrals on the full real companion phase space.",
+          "hypotheses": "The degree-five potential has two ordered double roots to the left of a simple root. The positive scale together with the sign of the simple factor gives the profile in Figure Three.",
+          "reviewer": "site-review-9GPCq3211oqllbKruag3Lyt1v-DOzbajZoBI5u_KDIg",
+          "scope": "The reviewed proposition is the first conjecture for the first question in Section Three. The later subquestions concern the rank-zero equilibrium and selected strata, dynamics and projections of the fiber.",
+          "source_statement": "The first question of Problem Three asks for the topology of the full common zero level. The first conjecture gives the product of two copies of the full curve in Figure Two."
+        },
+        "dependencies": "The mathematical correspondence uses Example Three point Two, its two integrals, the two figures and elementary polynomial division. The target uses the real, polynomial and topological objects in Mathlib.",
+        "domains": "The parameters are real. The ambient phase space is a product of two real planes, and the comparison curve is a subspace of the real plane.",
+        "evidence": {
+          "audit_sha256": "90e67d71b280187070e11616056889b7d2d0e7a7bc3dacd3fa6eebcba2e1d141",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3925f47c9d99d74cbe3babbbde6e3b8a1fe4584cc1887b95b9fe148884a41cb0"
+        },
+        "nonvacuity": "There are strictly ordered roots with positive scale. Zero momenta at the configuration of the two double roots give a point of every fiber, and the origin belongs to each comparison factor.",
+        "preparer": "site-publication-c96378da848121fdf3421ea019be40893c139aad",
+        "reviewer": "site-review-9GPCq3211oqllbKruag3Lyt1v-DOzbajZoBI5u_KDIg",
+        "source_sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803",
+        "target_digest": "5ad5a4e51ff46213edcc5cd212c1052f9e4a93653204f2f3eb1d4e933da6169d"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "c96378da848121fdf3421ea019be40893c139aad",
         "sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ad5a4e51ff46213edcc5cd212c1052f9e4a93653204f2f3eb1d4e933da6169d"
     }
   }
