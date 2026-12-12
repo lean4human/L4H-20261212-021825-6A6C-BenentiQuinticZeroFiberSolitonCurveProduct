@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b,c,k\\in\\mathbb{R}$ satisfy $a<b<c$ and $k>0$. This is the family of quintics in Figure Three, with separation polynomial\n$$R(s)=k(c-s)(s-a)^2(s-b)^2.$$",
+      "id": "quintic-family",
+      "lean_fragment": "  ∀ a b c k : ℝ, a < b → b < c → 0 < k →\n    let variablePolynomial : Polynomial ℝ := Polynomial.X\n    let potential : Polynomial ℝ :=\n      Polynomial.C k * (Polynomial.C c - variablePolynomial) *\n        (variablePolynomial - Polynomial.C a) ^ 2 *\n        (variablePolynomial - Polynomial.C b) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use companion coordinates $u=x+y$ and $v=xy$, with momenta $p_u,p_v$. The phase space is $T^*\\mathbb{R}^2\\cong\\mathbb{R}^4$ with real coordinates $(u,v,p_u,p_v)$.",
+      "id": "companion-phase",
+      "lean_fragment": "    let fiber : Set ((ℝ × ℝ) × (ℝ × ℝ)) := { z |\n      let u := z.1.1\n      let v := z.1.2\n      let pu := z.2.1\n      let pv := z.2.2\n      let companion := variablePolynomial ^ 2 - Polynomial.C u * variablePolynomial + Polynomial.C v\n      let momentum := Polynomial.C pu + (Polynomial.C u - variablePolynomial) * Polynomial.C pv",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_R=\\{(u,v,p_u,p_v)\\in\\mathbb{R}^4\\mid H=0,\\ F=0\\}$ with its subspace topology.",
+      "id": "zero-fiber",
+      "lean_fragment": "    let fiber : Set ((ℝ × ℝ) × (ℝ × ℝ)) := { z |\n      let u := z.1.1\n      let v := z.1.2\n      let pu := z.2.1\n      let pv := z.2.2\n      let companion := variablePolynomial ^ 2 - Polynomial.C u * variablePolynomial + Polynomial.C v\n      let momentum := Polynomial.C pu + (Polynomial.C u - variablePolynomial) * Polynomial.C pv\n      companion ∣ potential - momentum ^ 2 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $(u,v)$ let $r_1s+r_0$ be the remainder of $R(s)$ upon division by $Q_{u,v}(s)=s^2-us+v$. The Hamiltonian and commuting first integral of Example Three point Two extend polynomially to the whole companion plane and are given by\n$$H=-p_up_v-\\frac{u}{2}p_v^2-\\frac{r_1}{2},\\qquad\nF=\\frac{p_u^2+2up_up_v+(u^2-v)p_v^2-r_0}{2}.$$",
+      "id": "polynomial-equivalence",
+      "lean_fragment": "      let companion := variablePolynomial ^ 2 - Polynomial.C u * variablePolynomial + Polynomial.C v\n      let momentum := Polynomial.C pu + (Polynomial.C u - variablePolynomial) * Polynomial.C pv\n      companion ∣ potential - momentum ^ 2 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, membership in $X_R$ is the polynomial divisibility condition\n$$Q_{u,v}(s)\\mid R(s)-\\bigl(p_u+(u-s)p_v\\bigr)^2.$$",
+      "id": "divisibility-condition",
+      "lean_fragment": "      let companion := variablePolynomial ^ 2 - Polynomial.C u * variablePolynomial + Polynomial.C v\n      let momentum := Polynomial.C pu + (Polynomial.C u - variablePolynomial) * Polynomial.C pv\n      companion ∣ potential - momentum ^ 2 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S=\\{(s,p)\\in\\mathbb{R}^2\\mid p^2=s^2(1-s)\\}$, a normalized model of the full one-soliton curve in Figure Two, including the loop and the two unbounded branches.",
+      "id": "full-soliton-curve",
+      "lean_fragment": "    let solitonCurve : Set (ℝ × ℝ) := { z | z.2 ^ 2 = z.1 ^ 2 * (1 - z.1) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first conjecture of Problem Three asserts that for every choice of $a,b,c,k$ as above, $X_R$ is homeomorphic to $S\\times S$ with the product topology. The fiber includes all real companion phase points, allowing $Q_{u,v}$ to have distinct real roots, a repeated root, or nonreal roots.",
+      "id": "product-homeomorphism",
+      "lean_fragment": "    let solitonCurve : Set (ℝ × ℝ) := { z | z.2 ^ 2 = z.1 ^ 2 * (1 - z.1) }\n    Nonempty ({ z // z ∈ fiber } ≃ₜ ({ z // z ∈ solitonCurve } × { z // z ∈ solitonCurve }))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c96378da848121fdf3421ea019be40893c139aad",
+  "reading": {
+    "en": {
+      "contribution": "This formulation expresses the common zero level by divisibility of real polynomials. It asks whether that subspace is homeomorphic to the product of two copies of the full one-soliton curve, including its loop and its two unbounded branches.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the first question of Problem Three and stated the corresponding first conjecture. They defined the companion Hamiltonian system and gave the comparison curve in the second figure.",
+      "motivation": "The two-soliton example asks for the topology of the entire singular Liouville fiber. A global description must include the phase points over repeated and nonreal separation roots.",
+      "statement": "Let $X_R=\\{(u,v,p_u,p_v)\\in\\mathbb{R}^4\\mid H=0,\\ F=0\\}$ with its subspace topology. Let $S=\\{(s,p)\\in\\mathbb{R}^2\\mid p^2=s^2(1-s)\\}$, a normalized model of the full one-soliton curve in Figure Two, including the loop and the two unbounded branches.\n\nThe first conjecture of Problem Three asserts that for every choice of $a,b,c,k$ as above, $X_R$ is homeomorphic to $S\\times S$ with the product topology. The fiber includes all real companion phase points, allowing $Q_{u,v}$ to have distinct real roots, a repeated root, or nonreal roots.\n\nEquivalently, membership in $X_R$ is the polynomial divisibility condition\n$$Q_{u,v}(s)\\mid R(s)-\\bigl(p_u+(u-s)p_v\\bigr)^2.$$",
+      "title": "Topology of the Benenti quintic zero fiber"
+    },
+    "zh": {
+      "contribution": "形式化用实多项式的整除关系刻画两个积分的共同零水平，询问所得子空间是否与整条单孤子曲线的自积同胚。比较曲线包含一个闭环和两条无界分支。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫提出了第三题的第一问及相应的第一条猜想，给出了伴随哈密顿系统和第二幅图中的比较曲线。",
+      "motivation": "二孤子例子提出了整个奇异刘维尔纤维的拓扑问题。整体描述必须包括分离多项式具有重根或非实根时的相点。",
+      "statement": "令 $X_R=\\{(u,v,p_u,p_v)\\in\\mathbb{R}^4\\mid H=0,\\ F=0\\}$，赋予子空间拓扑。令 $S=\\{(s,p)\\in\\mathbb{R}^2\\mid p^2=s^2(1-s)\\}$。这是图 2 中整条单孤子曲线的归一化模型，包含闭环和两条无界分支。\n\n第 3 题的第一条猜想断言，对上述每一组 $a,b,c,k$，$X_R$ 与赋予积拓扑的 $S\\times S$ 同胚。纤维包含全部实伴随相点，允许 $Q_{u,v}$ 具有互异实根、重根或非实根。\n\n等价地，属于 $X_R$ 的条件可写为多项式整除关系\n$$Q_{u,v}(s)\\mid R(s)-\\bigl(p_u+(u-s)p_v\\bigr)^2.$$",
+      "title": "Benenti 五次系统零纤维的拓扑"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021825-6A6C-BenentiQuinticZeroFiberSolitonCurveProduct",
+  "review_scope": {
+    "boundary_cases": "The monic quadratic remains a valid divisor at repeated and nonreal roots. The normalized curve includes its node, the turning point and the full unbounded branches.",
+    "correspondence": {
+      "conclusion": "For every such potential there exists a homeomorphism from the zero fiber with its subspace topology to the product of the two full comparison curves.",
+      "correspondence": "The remainder of the potential minus squared momentum has linear and constant coefficients equal to negative twice the two integrals, respectively. The real curve model has the loop, node and the two unbounded branches of Figure Two.",
+      "definitions": "Example Three point Two specifies the Hamiltonian, its commuting integral and the companion variables. Polynomial remainders express both integrals on the full real companion phase space.",
+      "hypotheses": "The degree-five potential has two ordered double roots to the left of a simple root. The positive scale together with the sign of the simple factor gives the profile in Figure Three.",
+      "reviewer": "site-review-9GPCq3211oqllbKruag3Lyt1v-DOzbajZoBI5u_KDIg",
+      "scope": "The reviewed proposition is the first conjecture for the first question in Section Three. The later subquestions concern the rank-zero equilibrium and selected strata, dynamics and projections of the fiber.",
+      "source_statement": "The first question of Problem Three asks for the topology of the full common zero level. The first conjecture gives the product of two copies of the full curve in Figure Two."
+    },
+    "dependencies": "The mathematical correspondence uses Example Three point Two, its two integrals, the two figures and elementary polynomial division. The target uses the real, polynomial and topological objects in Mathlib.",
+    "domains": "The parameters are real. The ambient phase space is a product of two real planes, and the comparison curve is a subspace of the real plane.",
+    "nonvacuity": "There are strictly ordered roots with positive scale. Zero momenta at the configuration of the two double roots give a point of every fiber, and the origin belongs to each comparison factor.",
+    "preparer": "site-publication-c96378da848121fdf3421ea019be40893c139aad",
+    "reviewer": "site-review-9GPCq3211oqllbKruag3Lyt1v-DOzbajZoBI5u_KDIg",
+    "source_sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803",
+    "target_digest": "5ad5a4e51ff46213edcc5cd212c1052f9e4a93653204f2f3eb1d4e933da6169d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Three, Problem Three, first question on page 23 and first conjecture and Figure Two on page 24.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev posed the product conjecture and supplied the Hamiltonian system and the comparison curve in the cited paper.",
+    "revision": "c96378da848121fdf3421ea019be40893c139aad",
+    "sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803"
+  },
+  "source_digest": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803",
+  "sources": {
+    "README.md": {
+      "sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b c k : ℝ, a < b → b < c → 0 < k →\n    let variablePolynomial : Polynomial ℝ := Polynomial.X\n    let potential : Polynomial ℝ :=\n      Polynomial.C k * (Polynomial.C c - variablePolynomial) *\n        (variablePolynomial - Polynomial.C a) ^ 2 *\n        (variablePolynomial - Polynomial.C b) ^ 2\n    let fiber : Set ((ℝ × ℝ) × (ℝ × ℝ)) := { z |\n      let u := z.1.1\n      let v := z.1.2\n      let pu := z.2.1\n      let pv := z.2.2\n      let companion := variablePolynomial ^ 2 - Polynomial.C u * variablePolynomial + Polynomial.C v\n      let momentum := Polynomial.C pu + (Polynomial.C u - variablePolynomial) * Polynomial.C pv\n      companion ∣ potential - momentum ^ 2 }\n    let solitonCurve : Set (ℝ × ℝ) := { z | z.2 ^ 2 = z.1 ^ 2 * (1 - z.1) }\n    Nonempty ({ z // z ∈ fiber } ≃ₜ ({ z // z ∈ solitonCurve } × { z // z ∈ solitonCurve }))\n",
+    "state": "preparing",
+    "target_digest": "5ad5a4e51ff46213edcc5cd212c1052f9e4a93653204f2f3eb1d4e933da6169d"
+  },
+  "target_id": "proposition"
+}
