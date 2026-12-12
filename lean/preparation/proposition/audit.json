@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities exclude coinciding roots and exclude the zero leading coefficient that would destroy the degree.",
+      "clause": "quintic-family",
+      "conclusion": "Every Figure Three quintic is included because its three distinct roots and their multiplicities fix the polynomial up to a nonzero leading factor with the prescribed sign.",
+      "definitions": "The leading coefficient of the displayed product is negative k. The two squared linear factors produce double roots and the remaining factor gives a simple root.",
+      "dependencies": "The polynomial is built from the real coefficient embedding, the polynomial variable, multiplication and powers.",
+      "hypotheses": "The strict inequalities put the two double roots to the left of the simple root and the positive scale preserves the sign in the graph.",
+      "nonvacuity": "For example, zero, one, two and one give admissible parameter values in the stated order.",
+      "quantifiers": "Lean universally quantifies four real parameters and takes the three inequalities as hypotheses for each tuple.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev specify the quintic family on page twenty-three and depict the required profile in Figure Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate representation continues across the discriminant and accommodates conjugate nonreal roots with real coefficients.",
+      "clause": "companion-phase",
+      "conclusion": "The phase type in Lean represents the cotangent bundle of the real companion plane with its usual product topology.",
+      "definitions": "The coordinate order is the two companion positions followed by their conjugate momenta. The monic quadratic records the sum and product of the separation roots.",
+      "dependencies": "The coordinate assignments depend on the product structure of the real phase space and the cotangent change of momenta on page twenty-three.",
+      "hypotheses": "All four coordinates are real. Over the region with distinct real roots, the companion positions agree with the change of coordinates in the example.",
+      "nonvacuity": "Every real pair of companion positions admits arbitrary real momenta in the ambient phase space.",
+      "quantifiers": "The four real coordinates vary through the product of two real planes for each admissible potential.",
+      "scope_and_credit": "Example Three point Two supplies the companion coordinate system. Figure Four shows the real and complex regions in the same plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated root requires vanishing of the remainder as a polynomial. The construction handles the nonreal region by division over the reals.",
+      "clause": "zero-fiber",
+      "conclusion": "Divisibility is equivalent to the simultaneous vanishing of both coefficients. The Lean subtype therefore has the prescribed subspace topology.",
+      "definitions": "The Hamiltonian and the commuting first integral agree with the two remainder coefficients of the potential minus squared momentum, after multiplication by negative two.",
+      "dependencies": "The monic division algorithm supplies a unique remainder and the topology is inherited from the product of two real planes.",
+      "hypotheses": "The common level is zero for both integrals. The real phase coordinates and the specified quintic are the data of that level set.",
+      "nonvacuity": "The real phase point with positions a plus b and a times b and with both momenta zero lies on the common level.",
+      "quantifiers": "For each admissible potential the subtype ranges over every real phase point satisfying the two simultaneous zero-level conditions.",
+      "scope_and_credit": "Page twenty-two defines the common level and the first question on page twenty-three asks for the topology of that full fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient formulas extend polynomially through coincident roots and through the region with conjugate nonreal roots.",
+      "clause": "polynomial-equivalence",
+      "conclusion": "Reduction of the squared momentum modulo the quadratic gives a constant coefficient equal to the constant squared term minus the second momentum squared times the second position, and a linear coefficient equal to negative twice the product of the momenta minus the first position times the second momentum squared.",
+      "definitions": "The first integral uses the constant remainder coefficient of the potential and the Hamiltonian uses its linear remainder coefficient.",
+      "dependencies": "At distinct real roots the two coefficients follow from the Stäckel equations and the momentum transformation. Polynomial equality extends the identification to the whole companion plane.",
+      "hypotheses": "The polynomial potential and the monic quadratic make the remainder construction valid at every real companion pair.",
+      "nonvacuity": "All potential and momentum remainders are defined at every real phase point, including the zero-momentum phase points.",
+      "quantifiers": "Each real companion pair gives a monic quadratic and each real phase point gives a linear momentum polynomial.",
+      "scope_and_credit": "The companion formulas on page twenty-three and equations twenty-five and twenty-six on page twenty-two supply the identities used in this representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a repeated real root the test includes the derivative constraint. With nonreal roots the real polynomial remainder still gives the same test.",
+      "clause": "divisibility-condition",
+      "conclusion": "The remainder of the dividend is negative twice the Hamiltonian times the polynomial variable plus negative twice the first integral. Its vanishing is equivalent in both directions to the zero level.",
+      "definitions": "The divisor is the companion quadratic and the dividend is the potential minus the square of the linear momentum polynomial.",
+      "dependencies": "This characterization uses the division algorithm over the real field and the coefficient identities for the two integrals.",
+      "hypotheses": "The divisor is always monic of degree two, including when the discriminant is zero.",
+      "nonvacuity": "The quadratic with roots at the two distinct double roots divides the quintic when both momenta are zero.",
+      "quantifiers": "The divisibility condition is evaluated at each real phase point and for every admissible set of parameters.",
+      "scope_and_credit": "The divisibility statement is a polynomial formulation of the fiber in Example Three point Two and preserves the scope of the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two branches on the right join at the turning point. All four incident half-branches at the node are present in the real locus.",
+      "clause": "full-soliton-curve",
+      "conclusion": "The affine real model has a compact loop based at its node and two unbounded branches incident to that same node, giving the shape of Figure Two.",
+      "definitions": "Its first coordinate is bounded above by one. Its squared second coordinate gives two branches on each side of the node until the branches on the right meet at one.",
+      "dependencies": "The model uses the real field and the subspace topology of the real plane. The two signs of the square root describe its branches away from the node.",
+      "hypotheses": "The full real locus is the curve used for comparison, with its subspace topology.",
+      "nonvacuity": "The origin and the turning point with first coordinate one both belong to the curve.",
+      "quantifiers": "The comparison curve ranges over all real coordinate pairs that satisfy the stated real equation.",
+      "scope_and_credit": "The first conjecture names the full curve shown in Figure Two. The equation in the frozen statement gives a normalized topological model of that figure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three discriminant regions are retained in the source. Both unbounded branches and the compact loop are retained in each factor.",
+      "clause": "product-homeomorphism",
+      "conclusion": "Nonempty wrapping the homeomorphism type expresses precisely the asserted topological equivalence of the fiber and the product.",
+      "definitions": "The source is the common zero-level subtype and the target is the product of two copies of the full real plane curve.",
+      "dependencies": "The interpretation depends on the polynomial characterization of the zero fiber and the normalized model of the full curve in Figure Two.",
+      "hypotheses": "The root order and positive scale specify the potential. The source and each factor have subspace topologies and the product has the product topology.",
+      "nonvacuity": "Both spaces contain points for each admissible potential. The homeomorphism assertion requires the global topology of the entire spaces.",
+      "quantifiers": "For every admissible potential, Lean asks for the existence of a homeomorphism between the two indicated spaces.",
+      "scope_and_credit": "The independent first subquestion on page twenty-three and the corresponding first conjecture on page twenty-four are due to the three cited authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3925f47c9d99d74cbe3babbbde6e3b8a1fe4584cc1887b95b9fe148884a41cb0",
+  "repository": "lean4human/L4H-20261212-021825-6A6C-BenentiQuinticZeroFiberSolitonCurveProduct",
+  "reviewer_operation": "site-review-9GPCq3211oqllbKruag3Lyt1v-DOzbajZoBI5u_KDIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages twenty-two through twenty-six supply the companion system, the common zero level, the exact first question and first conjecture, and the two figures. The audit checks the roots, their multiplicities and sign, every real phase coordinate, the zero-level equivalence by monic division, the full normalized curve, and the universally quantified existence of the product homeomorphism. The sibling equilibrium, orbit, dynamics and projection questions have their own source clauses.",
+  "source_digest": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803",
+  "target_id": "proposition"
+}
