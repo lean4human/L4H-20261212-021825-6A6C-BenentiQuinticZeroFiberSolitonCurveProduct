@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-021825-6A6C-BenentiQuinticZeroFiberSolitonCurveProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_R=\\{(u,v,p_u,p_v)\\in\\mathbb{R}^4\\mid H=0,\\ F=0\\}$ with its subspace topology. Let $S=\\{(s,p)\\in\\mathbb{R}^2\\mid p^2=s^2(1-s)\\}$, a normalized model of the full one-soliton curve in Figure Two, including the loop and the two unbounded branches.\n\nThe first conjecture of Problem Three asserts that for every choice of $a,b,c,k$ as above, $X_R$ is homeomorphic to $S\\times S$ with the product topology. The fiber includes all real companion phase points, allowing $Q_{u,v}$ to have distinct real roots, a repeated root, or nonreal roots.\n\nEquivalently, membership in $X_R$ is the polynomial divisibility condition\n$$Q_{u,v}(s)\\mid R(s)-\\bigl(p_u+(u-s)p_v\\bigr)^2.$$",
+          "title": "Topology of the Benenti quintic zero fiber",
+          "value": "The conjecture specifies the global topological type of the singular Liouville fiber of the two-soliton Benenti reduction, including the loci where separation coordinates degenerate."
+        },
+        "zh": {
+          "statement": "令 $X_R=\\{(u,v,p_u,p_v)\\in\\mathbb{R}^4\\mid H=0,\\ F=0\\}$，赋予子空间拓扑。令 $S=\\{(s,p)\\in\\mathbb{R}^2\\mid p^2=s^2(1-s)\\}$。这是图 2 中整条单孤子曲线的归一化模型，包含闭环和两条无界分支。\n\n第 3 题的第一条猜想断言，对上述每一组 $a,b,c,k$，$X_R$ 与赋予积拓扑的 $S\\times S$ 同胚。纤维包含全部实伴随相点，允许 $Q_{u,v}$ 具有互异实根、重根或非实根。\n\n等价地，属于 $X_R$ 的条件可写为多项式整除关系\n$$Q_{u,v}(s)\\mid R(s)-\\bigl(p_u+(u-s)p_v\\bigr)^2.$$",
+          "title": "Benenti 五次系统零纤维的拓扑",
+          "value": "该猜想给出二孤子 Benenti 约化的奇异刘维尔纤维的整体拓扑类型，涵盖分离坐标退化的部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Three, Problem Three, first question on page 23 and first conjecture and Figure Two on page 24.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev posed the product conjecture and supplied the Hamiltonian system and the comparison curve in the cited paper.",
+        "revision": "c96378da848121fdf3421ea019be40893c139aad",
+        "sha256": "c1da07af7b15fb6dd97fdccce3d5a026684a98364a525f6b91d984f94b39e803"
+      },
+      "state": "preparing",
+      "target_digest": "5ad5a4e51ff46213edcc5cd212c1052f9e4a93653204f2f3eb1d4e933da6169d"
+    }
+  }
 }
